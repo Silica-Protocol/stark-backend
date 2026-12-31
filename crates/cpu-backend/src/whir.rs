@@ -389,6 +389,8 @@ where
     // Phase 1: Leaf hashing — packed SIMD for BabyBear, allocation-free fallback otherwise.
     let row_hashes: Vec<SC::Digest> = tracing::info_span!("merkle_tree").in_scope(|| {
         if TypeId::of::<SC::F>() == TypeId::of::<BabyBear>()
+            && TypeId::of::<SC::EF>()
+                == TypeId::of::<p3_field::extension::BinomialExtensionField<BabyBear, 4>>()
             && TypeId::of::<SC::Digest>() == TypeId::of::<[BabyBear; 8]>()
         {
             // SAFETY: BinomialExtensionField<BabyBear, 4> is #[repr(C)] with value: [BabyBear; 4],
