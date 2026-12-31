@@ -3,6 +3,9 @@ use std::{
     io::{self, Cursor, Read, Result, Write},
 };
 
+pub mod merkle_frontier;
+pub mod merkle_path_dictionary;
+
 pub use openvm_codec_derive::{Decode, Encode};
 use p3_field::{BasedVectorSpace, PrimeField32};
 
